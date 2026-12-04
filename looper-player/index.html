@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Looper Player - Скачать</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 300;
+            background: #1a1a1a;
+            min-height: 100vh;
+            padding: 20px;
+            color: #d0d0d0;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+        }
+
+        p, li, td, span, div {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 300;
+        }
+
+        a {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 400;
+        }
+
+        strong {
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #252525;
+            border: 1px solid #3a3a3a;
+            overflow: hidden;
+        }
+
+        .header {
+            background: #1f1f1f;
+            color: #d0d0d0;
+            padding: 40px 30px;
+            text-align: center;
+            border-bottom: 1px solid #3a3a3a;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .header p {
+            font-size: 0.95em;
+            color: #999;
+            font-weight: 300;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .description {
+            background: #1f1f1f;
+            padding: 25px;
+            border: 1px solid #3a3a3a;
+            margin-bottom: 40px;
+            line-height: 1.8;
+            font-size: 0.95em;
+        }
+
+        .description h2 {
+            color: #d0d0d0;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            font-weight: 700;
+        }
+
+        .description ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .description li {
+            margin-bottom: 8px;
+        }
+
+        .description code,
+        code {
+            background: #2a2a2a;
+            border: 1px solid #3a3a3a;
+            padding: 2px 6px;
+            font-family: 'Roboto', monospace;
+            font-size: 0.9em;
+            font-weight: 400;
+            color: #d0d0d0;
+        }
+        
+        .warning-box {
+            background: #2a1f1f;
+            border: 1px solid #4a2a2a;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 0.9em;
+            font-weight: 300;
+        }
+        
+        .warning-box strong {
+            color: #cc6666;
+            font-weight: 700;
+        }
+        
+        .warning-box code {
+            background: #1f1f1f;
+            padding: 2px 6px;
+            border: 1px solid #3a3a3a;
+            color: #cc6666;
+            font-weight: 400;
+        }
+
+        .app-downloads {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .app-card {
+            background: #1f1f1f;
+            border: 1px solid #3a3a3a;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .app-card-header {
+            margin-bottom: 25px;
+        }
+
+        .app-card-header h3 {
+            color: #d0d0d0;
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .app-card-header p {
+            color: #999;
+            font-size: 0.95em;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .app-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .app-btn {
+            flex: 1;
+            min-width: 200px;
+            background: #2a2a2a;
+            border: 1px solid #3a3a3a;
+            border-radius: 8px;
+            padding: 20px;
+            text-decoration: none;
+            color: #d0d0d0;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .app-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            border-color: #4a4a4a;
+            background: #323232;
+        }
+
+        .app-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .app-btn.disabled:hover {
+            transform: none;
+            box-shadow: none;
+            background: #2a2a2a;
+            border-color: #3a3a3a;
+        }
+
+        .app-btn-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .app-btn-icon {
+            font-size: 1.5em;
+            color: #d0d0d0;
+        }
+
+        .app-btn-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .app-btn-platform {
+            font-weight: 700;
+            font-size: 1.1em;
+            color: #d0d0d0;
+        }
+
+        .app-btn:hover .app-btn-platform {
+            color: #e0e0e0;
+        }
+
+        .app-btn-version {
+            font-weight: 300;
+            font-size: 0.85em;
+            color: #999;
+            margin-top: 2px;
+        }
+
+        .app-btn-size {
+            font-weight: 300;
+            font-size: 0.8em;
+            color: #777;
+            margin-top: 4px;
+        }
+
+        .app-btn-arrow {
+            color: #999;
+            font-size: 1.2em;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #d0d0d0;
+            margin: 50px 0 30px 0;
+            font-size: 1.5em;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #999;
+            margin-bottom: 40px;
+            font-size: 0.95em;
+            font-weight: 300;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: #1f1f1f;
+            color: #999;
+            font-size: 0.85em;
+            font-weight: 300;
+            border-top: 1px solid #3a3a3a;
+        }
+
+        .footer a {
+            color: #bbb;
+            text-decoration: none;
+            font-weight: 400;
+            border-bottom: 1px dotted #4a4a4a;
+        }
+
+        .footer a:hover {
+            color: #d0d0d0;
+            border-bottom-color: #5a5a5a;
+        }
+
+        .app-preview {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 40px 0;
+            padding: 30px;
+            background: #1f1f1f;
+            border: 1px solid #3a3a3a;
+        }
+
+        .app-stack {
+            position: relative;
+            width: 300px;
+            height: 200px;
+        }
+
+        .app-stack img {
+            position: absolute;
+            width: 100%;
+            height: auto;
+            /* border: 1px solid #3a3a3a; */
+            transition: transform 0.3s ease, z-index 0.3s ease;
+        }
+
+        .app-stack img:nth-child(1) {
+            transform: translate(-10px, -10px) rotate(-2deg);
+            z-index: 1;
+            opacity: 0.85;
+        }
+
+        .app-stack img:nth-child(2) {
+            transform: translate(0, 0) rotate(1deg);
+            z-index: 2;
+            opacity: 0.9;
+        }
+
+        .app-stack img:nth-child(3) {
+            transform: translate(10px, 10px) rotate(-1deg);
+            z-index: 3;
+            opacity: 1;
+        }
+
+        .app-stack:hover img:nth-child(1) {
+            transform: translate(-15px, -15px) rotate(-3deg);
+            opacity: 0.9;
+        }
+
+        .app-stack:hover img:nth-child(2) {
+            transform: translate(0, -5px) rotate(2deg);
+            opacity: 0.95;
+        }
+
+        .app-stack:hover img:nth-child(3) {
+            transform: translate(15px, 15px) rotate(-2deg);
+            opacity: 1;
+        }
+
+        .app-description {
+            margin-left: 40px;
+            max-width: 400px;
+        }
+
+        .app-description h3 {
+            color: #d0d0d0;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            font-weight: 700;
+        }
+
+        .app-description p {
+            line-height: 1.6;
+            color: #bbb;
+            font-weight: 300;
+        }
+
+        .component-section {
+            margin: 40px 0;
+            padding: 30px;
+            background: #1f1f1f;
+            border: 1px solid #3a3a3a;
+        }
+
+        .component-section h3 {
+            color: #d0d0d0;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+        }
+
+        .component-section img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #3a3a3a;
+            margin-top: 15px;
+        }
+
+        .telegram-bot-box {
+            margin-top: 20px;
+            padding: 20px;
+            background: #252525;
+            border: 1px solid #3a3a3a;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .telegram-bot-box:hover {
+            background: #2a2a2a;
+            border-color: #4a4a4a;
+        }
+
+        .telegram-bot-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .telegram-icon {
+            font-size: 2em;
+            color: #0088cc;
+            flex-shrink: 0;
+        }
+
+        .telegram-bot-text {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .telegram-bot-label {
+            color: #bbb;
+            font-size: 0.95em;
+            font-weight: 300;
+        }
+
+        .telegram-bot-link {
+            color: #0088cc;
+            font-size: 1.2em;
+            font-weight: 700;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .telegram-bot-link:hover {
+            color: #00a0e0;
+            text-decoration: underline;
+        }
+
+        .faq-section {
+            margin: 40px 0;
+            padding: 30px;
+            background: #1f1f1f;
+            border: 1px solid #3a3a3a;
+        }
+
+        .faq-section h2 {
+            color: #d0d0d0;
+            margin-bottom: 25px;
+            font-size: 1.5em;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .faq-item {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #222;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .faq-item h3 {
+            color: #d0d0d0;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            font-weight: 700;
+        }
+
+        .faq-item p {
+            color: #bbb;
+            line-height: 1.6;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .hotkeys-table {
+            width: 100%;
+            margin-top: 15px;
+            border-collapse: collapse;
+        }
+
+        .hotkeys-table tr {
+            border-bottom: 1px solid #222;
+        }
+
+        .hotkeys-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .hotkeys-table td {
+            padding: 12px 0;
+            color: #bbb;
+            font-size: 0.9em;
+        }
+
+        .hotkeys-table td:first-child {
+            color: #d0d0d0;
+            font-family: 'Roboto', monospace;
+            font-weight: 400;
+            width: 200px;
+            text-align: right;
+            padding-right: 20px;
+        }
+
+        .hotkeys-table td:last-child {
+            color: #bbb;
+            font-weight: 300;
+        }
+
+        .key-combo {
+            display: inline-block;
+            background: #2a2a2a;
+            border: 1px solid #3a3a3a;
+            border-radius: 3px;
+            padding: 4px 8px;
+            font-family: 'Roboto', monospace;
+            font-size: 0.85em;
+            font-weight: 400;
+            color: #d0d0d0;
+            margin: 0 2px;
+        }
+
+        @media (max-width: 768px) {
+            .app-preview {
+                flex-direction: column;
+            }
+
+            .app-description {
+                margin-left: 0;
+                margin-top: 30px;
+            }
+
+            .app-stack {
+                width: 250px;
+                height: 167px;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .app-buttons {
+                flex-direction: column;
+            }
+
+            .app-btn {
+                min-width: 100%;
+            }
+
+            .content {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav aria-label="Навигация по проектам" style="max-width:1180px;margin:0 auto;padding:18px 22px 0"><a href="/" style="color:#e0e7ff;font:600 15px system-ui;text-decoration:underline;text-underline-offset:4px">← Все проекты STTM</a></nav>
+    <div class="container">
+        <div class="header">
+            <h1><i class="bi bi-play-circle"></i> Looper Player</h1>
+            <p>Кроссплатформенный проигрыватель для интерактивных проектов</p>
+        </div>
+
+        <div class="content">
+            <div class="description">
+                <h2>О проекте</h2>
+                <p>Looper Player — это проигрыватель для воспроизведения интерактивных проектов в формате <code>.lpak</code>. Плеер поддерживает все элементы проектов и обеспечивает полную интерактивность.</p>
+                
+                <h3 style="margin-top: 20px; color: #d0d0d0; font-weight: 700;">Основные возможности:</h3>
+                <ul>
+                    <li>Воспроизведение проектов в формате <code>.lpak</code></li>
+                    <li>Интерактивные элементы: кнопки, ссылки, таблицы, анимации</li>
+                    <li>Управление аудио: скорость воспроизведения, изменение тональности, громкость</li>
+                    <li>Режим винилового проигрывателя</li>
+                    <li>Беспрерывное воспроизведение с поддержкой точек зацикливания</li>
+                    <li>Высокое качество звука с аппаратным ускорением</li>
+                </ul>
+                
+                <h3 style="margin-top: 20px; color: #d0d0d0; font-weight: 700;">Доступные версии:</h3>
+                <ul>
+                    <li><strong>Редактор и Плеер</strong> - легкие версии для быстрого старта</li>
+                    <li><strong>Конвертер SWF to LPAK</strong> - инструмент для преобразования Flash SWF файлов в формат LPAK</li>
+                </ul>
+            </div>
+
+            <div class="component-section">
+                <h3><i class="bi bi-pencil-square"></i> Looper Editor</h3>
+                <p>Мощный редактор для создания интерактивных проектов. Позволяет создавать сложные композиции с анимациями и интерактивными элементами. Поддерживает импорт различных форматов и экспорт в LPAK.</p>
+                <img src="/img/editor.png" alt="Looper Editor">
+            </div>
+
+            <div class="component-section">
+                <h3><i class="bi bi-play-circle"></i> Looper Player</h3>
+                <p>Проигрыватель для воспроизведения интерактивных проектов в формате LPAK. Обеспечивает полную интерактивность, управление аудио, поддержку винилового режима и высокое качество звука с аппаратным ускорением.</p>
+                <img src="/img/player.png" alt="Looper Player">
+            </div>
+
+            <div class="component-section">
+                <h3><i class="bi bi-arrow-repeat"></i> SWF to LPAK Converter</h3>
+                <p>Конвертер для преобразования Flash SWF файлов в современный формат LPAK. Позволяет мигрировать старые Flash проекты в новый формат с сохранением всех элементов и интерактивности.</p>
+                <div class="telegram-bot-box">
+                    <div class="telegram-bot-content">
+                        <i class="bi bi-telegram telegram-icon"></i>
+                        <div class="telegram-bot-text">
+                            <span class="telegram-bot-label">Также доступен Telegram‑бот для конвертации:</span>
+                            <a href="https://t.me/swftolpak_bot" target="_blank" class="telegram-bot-link">
+                                SwfToLpak Bot
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <img src="/img/converter.png" alt="SWF to LPAK Converter">
+            </div>
+
+            <div class="app-downloads">
+                <div class="app-card">
+                    <div class="app-card-header">
+                        <h3><i class="bi bi-play-circle"></i> Looper Player</h3>
+                        <p>Проигрыватель для воспроизведения интерактивных проектов в формате LPAK. Обеспечивает полную интерактивность, управление аудио, поддержку винилового режима и высокое качество звука.</p>
+                    </div>
+                    <div class="app-buttons">
+                        <a href="/win_player.zip" class="app-btn" download>
+                            <div class="app-btn-content">
+                                <div class="app-btn-icon"><i class="bi bi-windows"></i></div>
+                                <div class="app-btn-text">
+                                    <div class="app-btn-platform">Windows</div>
+                                    <div class="app-btn-version">v1.5.0</div>
+                                    <div class="app-btn-size">~2.7 MB</div>
+                                </div>
+                            </div>
+                            <div class="app-btn-arrow"><i class="bi bi-arrow-right"></i></div>
+                        </a>
+                        <a href="/mac_player.zip" class="app-btn" download>
+                            <div class="app-btn-content">
+                                <div class="app-btn-icon"><i class="bi bi-apple"></i></div>
+                                <div class="app-btn-text">
+                                    <div class="app-btn-platform">macOS</div>
+                                    <div class="app-btn-version">v1.5.0</div>
+                                    <div class="app-btn-size">~1.6 MB</div>
+                                </div>
+                            </div>
+                            <div class="app-btn-arrow"><i class="bi bi-arrow-right"></i></div>
+                        </a>
+                        <a href="/looper_player.apk" class="app-btn" download>
+                            <div class="app-btn-content">
+                                <div class="app-btn-icon"><i class="bi bi-android2"></i></div>
+                                <div class="app-btn-text">
+                                    <div class="app-btn-platform">Android</div>
+                                    <div class="app-btn-version">v1.5.0</div>
+                                    <div class="app-btn-size">~16 MB</div>
+                                </div>
+                            </div>
+                            <div class="app-btn-arrow"><i class="bi bi-arrow-right"></i></div>
+                        </a>
+                        <div class="app-btn disabled">
+                            <div class="app-btn-content">
+                                <div class="app-btn-icon"><i class="bi bi-phone"></i></div>
+                                <div class="app-btn-text">
+                                    <div class="app-btn-platform">iOS</div>
+                                    <div class="app-btn-version">Скоро</div>
+                                    <div class="app-btn-size">В разработке</div>
+                                </div>
+                            </div>
+                            <div class="app-btn-arrow"><i class="bi bi-arrow-right"></i></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="app-card">
+                    <div class="app-card-header">
+                        <h3><i class="bi bi-pencil-square"></i> Looper Editor</h3>
+                        <p>Мощный редактор для создания интерактивных проектов. Позволяет создавать сложные композиции с анимациями и интерактивными элементами. Поддерживает импорт различных форматов и экспорт в LPAK.</p>
+                    </div>
+                    <div class="app-buttons">
+                        <a href="/win_editor.zip" class="app-btn" download>
+                            <div class="app-btn-content">
+                                <div class="app-btn-icon"><i class="bi bi-windows"></i></div>
+                                <div class="app-btn-text">
+                                    <div class="app-btn-platform">Windows</div>
+                                    <div class="app-btn-version">v1.5.0</div>
+                                    <div class="app-btn-size">~2.3 MB</div>
+                                </div>
+                            </div>
+                            <div class="app-btn-arrow"><i class="bi bi-arrow-right"></i></div>
+                        </a>
+                        <a href="/mac_editor.zip" class="app-btn" download>
+                            <div class="app-btn-content">
+                                <div class="app-btn-icon"><i class="bi bi-apple"></i></div>
+                                <div class="app-btn-text">
+                                    <div class="app-btn-platform">macOS</div>
+                                    <div class="app-btn-version">v1.5.0</div>
+                                    <div class="app-btn-size">~2.7 MB</div>
+                                </div>
+                            </div>
+                            <div class="app-btn-arrow"><i class="bi bi-arrow-right"></i></div>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <h2 class="section-title">Конвертер SWF to LPAK</h2>
+            <p class="section-subtitle">Конвертер для преобразования Flash SWF файлов в формат LPAK</p>
+
+            <div class="app-downloads">
+                <div class="app-card">
+                    <div class="app-card-header">
+                        <h3><i class="bi bi-arrow-repeat"></i> SWF to LPAK Converter</h3>
+                        <p>Конвертер для преобразования Flash SWF файлов в современный формат LPAK. Позволяет мигрировать старые Flash проекты в новый формат с сохранением всех элементов и интерактивности.</p>
+                    </div>
+                    <div class="app-buttons">
+                        <a href="https://github.com/sttm/looper_v1/releases/download/v1.0.0/windows.zip" class="app-btn">
+                            <div class="app-btn-content">
+                                <div class="app-btn-icon"><i class="bi bi-windows"></i></div>
+                                <div class="app-btn-text">
+                                    <div class="app-btn-platform">Windows</div>
+                                    <div class="app-btn-version">v1.0.0</div>
+                                    <div class="app-btn-size">~166 MB</div>
+                                </div>
+                            </div>
+                            <div class="app-btn-arrow"><i class="bi bi-arrow-right"></i></div>
+                        </a>
+                        <a href="https://github.com/sttm/looper_v1/releases/download/v1.0.0/mac-intel.zip" class="app-btn">
+                            <div class="app-btn-content">
+                                <div class="app-btn-icon"><i class="bi bi-apple"></i></div>
+                                <div class="app-btn-text">
+                                    <div class="app-btn-platform">macOS Intel</div>
+                                    <div class="app-btn-version">v1.0.0</div>
+                                    <div class="app-btn-size">~244 MB</div>
+                                </div>
+                            </div>
+                            <div class="app-btn-arrow"><i class="bi bi-arrow-right"></i></div>
+                        </a>
+                        <a href="https://github.com/sttm/looper_v1/releases/download/v1.0.0/mac-silicon.zip" class="app-btn">
+                            <div class="app-btn-content">
+                                <div class="app-btn-icon"><i class="bi bi-apple"></i></div>
+                                <div class="app-btn-text">
+                                    <div class="app-btn-platform">macOS Apple Silicon</div>
+                                    <div class="app-btn-version">v1.0.0</div>
+                                    <div class="app-btn-size">~117 MB</div>
+                                </div>
+                            </div>
+                            <div class="app-btn-arrow"><i class="bi bi-arrow-right"></i></div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="app-preview">
+                <div class="app-stack">
+                    <img src="/img/editor.png" alt="Looper Editor">
+                    <img src="/img/player.png" alt="Looper Player">
+                    <img src="/img/converter.png" alt="SWF to LPAK Converter">
+                </div>
+                <div class="app-description">
+                    <h3><i class="bi bi-box-seam"></i> Полный набор для работы с LPAK</h3>
+                    <p>Комплексное решение для создания и воспроизведения интерактивных пакетов. Включает редактор для создания проектов, плеер для их воспроизведения и конвертер для преобразования SWF файлов в формат LPAK. Позволяет создавать полноценные интерактивные приложения с поддержкой анимаций и интерактивных элементов.</p>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <strong><i class="bi bi-exclamation-triangle"></i> Важно для macOS Silicon:</strong><br>
+                Для работы конвертера SWF to LPAK необходимо установить: <code>brew install swfmill</code>
+            </div>
+
+            <div class="faq-section">
+                <h2><i class="bi bi-question-circle"></i> FAQ: Горячие клавиши редактора</h2>
+                
+                <div class="faq-item">
+                    <h3>Основные операции</h3>
+                    <table class="hotkeys-table">
+                        <tr>
+                            <td><span class="key-combo">⌘Z</span> / <span class="key-combo">Ctrl+Z</span></td>
+                            <td>Отменить последнее действие</td>
+                        </tr>
+                        <tr>
+                            <td><span class="key-combo">⌘⇧Z</span> / <span class="key-combo">Ctrl+Shift+Z</span></td>
+                            <td>Повторить отмененное действие</td>
+                        </tr>
+                        <tr>
+                            <td><span class="key-combo">⌘D</span> / <span class="key-combo">Ctrl+D</span></td>
+                            <td>Дублировать выбранные элементы</td>
+                        </tr>
+                        <tr>
+                            <td><span class="key-combo">⌘⌫</span> / <span class="key-combo">Ctrl+Delete</span></td>
+                            <td>Удалить выбранные элементы</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Управление панелями</h3>
+                    <table class="hotkeys-table">
+                        <tr>
+                            <td><span class="key-combo">⌘I</span> / <span class="key-combo">Ctrl+I</span></td>
+                            <td>Свернуть/развернуть все панели</td>
+                        </tr>
+                        <tr>
+                            <td><span class="key-combo">⌘P</span> / <span class="key-combo">Ctrl+P</span></td>
+                            <td>Свернуть/развернуть активное окно</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Работа с канвасом</h3>
+                    <table class="hotkeys-table">
+                        <tr>
+                            <td><span class="key-combo">Пробел + Перетаскивание</span></td>
+                            <td>Перемещение по канвасу (Pan)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="key-combo">Колесо мыши</span></td>
+                            <td>Масштабирование канваса</td>
+                        </tr>
+                        <tr>
+                            <td><span class="key-combo">⌘ + Колесо мыши</span></td>
+                            <td>Точное масштабирование</td>
+                        </tr>
+                        <tr>
+                            <td><span class="key-combo">Клик</span></td>
+                            <td>Выбрать элемент</td>
+                        </tr>
+                        <tr>
+                            <td><span class="key-combo">⇧ + Клик</span></td>
+                            <td>Добавить/убрать из выделения</td>
+                        </tr>
+                        <tr>
+                            <td><span class="key-combo">Перетаскивание</span></td>
+                            <td>Переместить выбранные элементы</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Экспорт проектов</h3>
+                    <p>При экспорте проекта из редактора в формате <code>.lpak</code>, файлы автоматически сохраняются в папку:</p>
+                    <p style="margin-top: 10px; padding: 10px; background: #2a2a2a; border: 1px solid #3a3a3a; font-family: 'Roboto', monospace; color: #d0d0d0; font-weight: 400;">
+                        <strong>Мои документы</strong> → <strong>LooperPackages</strong>
+                    </p>
+                    <p style="margin-top: 10px;">На macOS это соответствует папке <code>~/Documents/LooperPackages</code></p>
+                    <p style="margin-top: 10px;">Все экспортированные пакеты будут находиться в этой папке для удобного доступа.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Советы</h3>
+                    <p>• На macOS используйте <span class="key-combo">⌘</span> (Command), на Windows/Linux — <span class="key-combo">Ctrl</span></p>
+                    <p>• Горячие клавиши работают даже когда фокус в полях ввода</p>
+                    <p>• Используйте <span class="key-combo">⌘I</span> для быстрого скрытия всех панелей и увеличения рабочего пространства</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Проект Looper | <a href="https://github.com/sttm">GitHub</a></p>
+            <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #222; display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; align-items: center;">
+                <!-- <div style="text-align: center;">
+                    <div style="color: #667eea; font-size: 1.2em; font-weight: 600;" id="view-count">—</div>
+                    <div style="color: #888; font-size: 0.85em; margin-top: 5px;">Просмотров</div>
+                </div> -->
+                <div style="text-align: center;">
+                    <img src="https://hits.sh/sttm.github.io.svg?style=flat-square&label=views&color=blue" alt="Views" style="height: 20px; opacity: 0.8;" />
+                </div>
+                <!-- <div style="text-align: center;">
+                    <div style="color: #667eea; font-size: 1.2em; font-weight: 600;" id="download-count">—</div>
+                    <div style="color: #888; font-size: 0.85em; margin-top: 5px;">Скачиваний</div>
+                </div> -->
+            </div>
+            <p style="margin-top: 15px; font-size: 0.85em;">© 2025 Statum Project</p>
+        </div>
+    </div>
+
+</body>
+</html>
+
